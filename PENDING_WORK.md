@@ -3525,3 +3525,90 @@ Export truncation status not re-checked this pass (holiday-shortened
 week) - no new information either way on the VPS cron.
 
 No code changes this pass.
+
+## 63. 2026-11-30 (trading day) — NEW FINDING: trade_history.csv (and this chart) has only ever shown the morning, every day
+
+**Severity: significant, previously undetected, affects every prior
+day's numbers in this series, not just today.**
+
+Building today's chart, `ops/session-metrics.py` reported +8 positions
+(wait, net) **-$16.68**, 25% win rate. The live bot's own "Daily loss
+limit" log line, checked throughout the day, said **P&L today:
+$-82.09 realized** from well before the export even ran, and held
+flat there. That is not noise - it means `trade_history.csv` (the
+file every daily routine in this log has been reading) was missing
+most of the day.
+
+**Traced to ground via service-log.txt.** `Exit order submitted for
+X: N shares at PRICE (REASON) - entry was ..., P&L: $...` lines -
+confirmed, filled, closed trades - exist for AFRM, ZS (x2), INTC
+(x2), PINS (x2), U, FTNT, PLTR (x2) between 15:52 and 16:58 UTC
+(10:52-11:58 ET). None of these appear in `logs/daily/2026-11-30/
+trade_history.csv`, which stops at 14:54 UTC (9:54 ET, 9 rows).
+Cross-checked against `trade_context.csv` (22 rows, written
+immediately per trade via `record_context`, NOT gated behind report
+timing) and it agrees exactly with the live log: **-$82.09, 18
+positions, 4 wins / 14 losses, 22% win rate** - the real day, roughly
+5x worse than what `trade_history.csv` alone showed.
+
+**Root cause** (`src/executor/executor.py`'s `_append_trade_history_csv`,
+called only from `save_trades_log()`): `save_trades_log()` has exactly
+four call sites in `src/main.py` - the two scheduled report times
+(`notifications.report_times: ["10:35", "16:00"]`), a KeyboardInterrupt,
+and a fatal-crash handler. Nothing calls it in between. Today's only
+flush fired at 15:35:07 UTC (10:35:07 ET, the Midday Status report) -
+confirmed via the "Appended 9 trade(s) to logs/trade_history.csv" log
+line, which appears exactly ONCE all day. The second flush (16:00 ET /
+21:00 UTC close, inside `finish_day()`) never got a chance to run
+before the export: the VPS cron that invokes `ops/export-daily-logs.sh`
+fires around 20:15 UTC (15:15 ET) - the SAME fixed time already
+flagged unresolved in this log for 18+ straight days as cutting
+service-log.txt short, but its effect on `trade_history.csv` had not
+been noticed until today. Every exported day's `trade_history.csv`
+snapshot therefore only ever contains whatever had closed by the
+10:35 ET report - checked against 2026-11-18, 11-19, 11-20, 11-23,
+11-24, 11-25, and 11-27: every single one has its LAST recorded
+`exit_time` between 15:27 and 15:35 UTC (10:27-10:35 ET), which is
+exactly the midday-report instant, not a coincidence.
+
+**What is and isn't affected.** `trade_context.csv`, `trade_paths.csv`
+and `signal_journal.csv`/`short_signal_journal.csv` all write
+immediately per-trade/per-poll (`record_context`, `record_path_samples`,
+the journal's own `_append`) and are NOT gated behind report timing -
+confirmed complete for today (trade_context.csv's max exit_time is
+16:58:11, matching the bot's own last real exit). So
+`ops/session-metrics.py`'s "Market context/edge" and "Signal ceiling"
+tables (built from signal_journal.csv) have been reliable all along.
+Everything built from `trade_history.csv` - the Sessions P&L/win-rate
+table, P&L by list source/sector, Outcome-by-MFE buckets, exit-reason
+counts, and the daily chart artifact itself - has NOT been, on any
+day with real afternoon trading activity. 11/27 (Black Friday half
+day, market closed 13:00 ET, before the 10:35-16:00 gap could bite)
+and thin/choppy days where nothing traded after 10:35 ET anyway would
+have looked complete by coincidence, not because the bug wasn't
+present.
+
+**Not fixed this pass.** This touches live trading-bot code
+(`src/executor/executor.py` / `src/main.py`) on the production VPS
+process, not scratchpad tooling - flagging it for the user's own call
+rather than changing it unprompted, consistent with how the cron-timing
+half of this same root cause has been handled for 18+ days already.
+Two shapes worth the user's consideration, not a recommendation to
+pick one blind: (a) move the VPS export cron to run after 16:00 ET
+close (fixes the service-log truncation too, same root cause), or
+(b) call `save_trades_log()` more often in the main loop (e.g. every
+N minutes) so the master CSV stays reasonably fresh regardless of
+when any export runs. Today's chart was republished with trade_history.csv's
+incomplete 8-position/-$16.68 view (that's all the chart's own build
+script can read) but meta.json's narrative states the real -$82.09/18-position
+total plainly and explains why they differ - not papering over it.
+
+No crashes, no negative-qty positions - this is a reporting-pipeline
+gap, not a trading-safety issue. Signal ceiling inert (0 over, peak
+1.238%). 6 regime changes, mostly choppy/bearish after the first 70
+minutes ("no new longs" standing down most of the session), which is
+the separate, genuine reason trade count was this low even before
+accounting for the missing rows.
+
+No code changes this pass (see above - flagged, not fixed, pending
+user direction).
