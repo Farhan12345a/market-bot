@@ -3612,3 +3612,33 @@ accounting for the missing rows.
 
 No code changes this pass (see above - flagged, not fixed, pending
 user direction).
+
+## 64. 2026-12-01 (trading day) — a genuinely bad day, trade_history.csv gap confirmed again
+
+Real full day (`trade_context.csv`, unaffected by item 63's bug): **59
+positions, 17 wins / 41 losses / 1 breakeven, -$317.27**. The chart's
+own source (`trade_history.csv`, still only flushing at the 10:35 ET
+report) showed 42 positions/-$367.87 - this time the incomplete view
+was WORSE than the real day, not better (the afternoon clawed back
+about $50 versus the morning's -$425.37), which is worth noting since
+item 63 raised an initial case where the gap went the other way -
+either direction is possible, the gap is in which trades are missing,
+not a consistent bias. No fix made yet; not re-raised as a new
+notification, standing on yesterday's report until the user acts on
+it.
+
+Edge -0.281pp on a flat +0.040% SPY day - mildly negative selection
+stacked on top of a bad dollar day. Only 2 regime changes (NEUTRAL
+&rarr; BEARISH &rarr; BULLISH, both inside the first 15 minutes), calm
+after that - the loss isn't a regime-thrashing story like 11/11. Both
+lowest MFE buckets combined for 0 winners across 35 positions (-$410)
+- worse in magnitude than usual, same shape as every prior day.
+Signal ceiling inert (0 over, peak 1.242%). One GAP_EXIT fired - the
+safety net working as designed. No crashes, no negative-qty
+positions. Daily loss limit is now equity-scaled ($1,320.63 today,
+1.7% of equity, floor $500/ceiling $1,600) rather than the flat $500
+referenced earlier in this file - today's -$317.27 was 24% of that,
+well under even the 40% soft-warning threshold, so no loss-velocity
+warning fired, correctly.
+
+No code changes this pass.
