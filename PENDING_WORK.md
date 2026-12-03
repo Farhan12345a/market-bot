@@ -3642,3 +3642,29 @@ well under even the 40% soft-warning threshold, so no loss-velocity
 warning fired, correctly.
 
 No code changes this pass.
+
+## 65. 2026-12-02 (trading day) — second bad day in a row, trade_history.csv gap confirmed a third time
+
+Real day (`trade_context.csv`): **58 positions, 10 wins / 48 losses,
+-$386.49**, 17% win rate. `trade_history.csv` (and the chart) showed
+48 positions/-$279.29 - understated again, same direction as 11/30,
+opposite of 12/01, confirming the gap has no consistent bias, just
+whatever happened to close before vs after the 10:35 ET flush each
+day. Still not fixed; no new notification, standing on #63.
+
+Edge -0.470pp on a flat +0.026% SPY day - mildly negative, same
+direction as yesterday's -0.281pp. Two days running now, which is
+worth watching but still just two data points, not a trend to act on
+- CLAUDE.md's own measurement discipline (attributable sample since
+the last config change) applies here too: nothing has changed
+recently that would explain a shift, so this reads as ordinary
+variance until there's more of it. 4 regime changes (NEUTRAL&rarr;
+BEARISH&rarr;BULLISH&rarr;BEARISH&rarr;BULLISH) - more whipsaw than
+the last few days, nothing like 11/11's 4-in-12-minutes shape. Both
+lowest MFE buckets combined for 0 winners across 37 positions (-$448)
+- same persistent shape as every day in this series. Signal ceiling
+inert (0 over, peak 1.248%). Two GAP_EXITs fired (safety net, by
+design). No crashes, no negative-qty positions. -$386.49 is 29% of
+today's loss ceiling ($1,313.16) - under the 40% soft-warning line.
+
+No code changes this pass.
