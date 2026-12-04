@@ -3668,3 +3668,40 @@ design). No crashes, no negative-qty positions. -$386.49 is 29% of
 today's loss ceiling ($1,313.16) - under the 40% soft-warning line.
 
 No code changes this pass.
+
+## 66. 2026-12-03 (trading day) — real good day; signal ceiling control group hits its sample-size bar, inconclusive
+
+Real day (`trade_context.csv`): **77 positions, 39 wins / 38 losses,
++$53.54**, 51% win rate - a genuine coinflip-but-profitable day.
+`trade_history.csv` (and the chart) showed 58 positions/-$0.88 - the
+gap's largest row-count miss yet (94 of 142 real tranches captured).
+Still not fixed; standing on #63, not re-notifying.
+
+Edge +0.027pp on a flat +0.029% SPY day - essentially neutral
+selection, consistent with the near-coinflip dollar result. Only 2
+regime changes, calm.
+
+**Signal ceiling actually bound today** - 32 signals over 1.25%
+(peak 1.789%) - and FELL hard if taken: mean -2.07% at 15min / -3.41%
+at 30min, against -0.01%/+0.10% for the rest of the population. The
+clearest single-day "ceiling is working" reading this control group
+has produced. This is also the **10th non-zero session** tracked
+since 2026-08-27 - the ~10-session bar this routine's own instructions
+set as the point where the sample (50-100+ observations) could
+support an actual threshold decision. Pooled across all 10: **6
+leaned "costing winners" (raise the ceiling), 4 leaned "ceiling
+working" (today among them)** - a roughly 60/40 split, genuinely
+mixed at the bar, not a clean verdict. Reading this as "lean toward
+raising it, but not decisively" would be defensible; reading it as
+"no clear case either way" would be equally defensible. Not
+recommending a change - Tier 1 under CLAUDE.md, the user's call to
+make, and the magnitude of today's fell-reading (vs. the usual small
+rose-readings) argues for wanting a few more non-zero sessions before
+treating 6-4 as settled rather than noisy. cf_exhaustion rho -0.060
+today - still small, still not a threshold.
+
+Both lowest MFE buckets combined for 1 winner across 31 positions
+(-$459) - same persistent shape as every day in this series. No
+crashes, no negative-qty positions.
+
+No code changes this pass.
