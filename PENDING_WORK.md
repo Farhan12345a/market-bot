@@ -3705,3 +3705,24 @@ Both lowest MFE buckets combined for 1 winner across 31 positions
 crashes, no negative-qty positions.
 
 No code changes this pass.
+
+## 67. 2026-12-04 (trading day) — modestly bad day, trade_history.csv gap confirmed a fifth time
+
+Real day (`trade_context.csv`): **66 positions, 24 wins / 42 losses,
+-$182.12**, 36% win rate. `trade_history.csv` (and the chart) showed
+53 positions/-$11.29. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge -0.888pp on a flat +0.043% SPY day - the most negative selection
+reading in this recent stretch, but not part of a clean streak
+(12/03 was +0.027pp) - reads as one noisy day, not a trend. Only 2
+regime changes, calm. Both lowest MFE buckets combined for 3 winners
+across 34 positions (-$410) - same persistent shape; the top bucket
+went a clean 14/14 (+$393), again carrying most of the day's upside.
+Signal ceiling inert today (0 over, peak 1.239%) - no new evidence
+for item 66's tally. 4 GAP_EXITs fired, a bit more than the usual
+1-2, still the safety net working as designed. No crashes, no
+negative-qty positions. -$182.12 is 14% of today's loss ceiling
+($1,312.11) - well under the soft-warning line.
+
+No code changes this pass.
