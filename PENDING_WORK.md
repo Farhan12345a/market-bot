@@ -3726,3 +3726,26 @@ negative-qty positions. -$182.12 is 14% of today's loss ceiling
 ($1,312.11) - well under the soft-warning line.
 
 No code changes this pass.
+
+## 68. 2026-12-07 (trading day) — bad dollar day, genuinely good selection
+
+Real day (`trade_context.csv`): **31 positions, 8 wins / 23 losses,
+-$255.18**. `trade_history.csv` (and the chart) showed 29
+positions/-$227.03 - the smallest gap in this stretch, consistent
+with a thin session (see regime note below) leaving little for the
+afternoon flush to have missed. Still not fixed; standing on #63,
+not re-notifying.
+
+Edge **+1.429pp** on a flat +0.013% SPY day - genuinely good
+selection despite the losing dollar result, the clearest "good
+selection, bad dollar day" split in this series yet. Regime went
+BULLISH&rarr;CHOPPY&rarr;BEARISH inside the first 9 minutes and
+stayed there - "no new longs" most of the session, which is why
+trade count was this thin, not a selection or data problem. Both
+lowest MFE buckets combined for 0 winners across 20 positions
+(-$391) - same persistent shape. Signal ceiling inert (0 over, peak
+1.250% - sitting exactly at the line without crossing it). No
+crashes, no negative-qty positions. -$255.18 is 20% of today's loss
+ceiling ($1,306.99) - well under the soft-warning line.
+
+No code changes this pass.
