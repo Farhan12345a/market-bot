@@ -3749,3 +3749,42 @@ crashes, no negative-qty positions. -$255.18 is 20% of today's loss
 ceiling ($1,306.99) - well under the soft-warning line.
 
 No code changes this pass.
+
+## 69. 2026-12-08 (trading day) — good day; clearest "ceiling costing winners" reading yet, pooled tally now 7-4
+
+Real day (`trade_context.csv`): **44 positions, 21 wins / 23 losses,
++$58.28**. `trade_history.csv` (and the chart) showed 40
+positions/+$104.28 this time - the gap OVERSTATED the gain, the
+opposite direction from most days in this stretch, again confirming
+no consistent bias. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge +1.013pp on a flat +0.018% SPY day - genuinely good selection
+behind the good result. 4 regime changes (NEUTRAL&rarr;CHOPPY&rarr;
+BULLISH&rarr;BEARISH&rarr;BULLISH), more whipsaw than most days,
+nothing like 11/11.
+
+**Signal ceiling bound hard** - 26 over, peak an unusually high
+2.517% (the normal range has been 1.2-1.9%) - and those signals ROSE
+sharply if taken: +2.31% at 15min / +1.38% at 30min, against
++0.38%/+0.38% for the rest of the population. This is the clearest
+single-day "costing winners" reading this control group has produced
+- previous rose-readings were small (tenths of a percent); today's
+is multiples larger. 11th non-zero session since 2026-08-27. Pooled
+tally updates to **7 lean "costing winners" vs 4 lean "working"** (up
+from 6-4 at the 10-session mark in item 66) - a bit more lopsided now,
+but still not a clean mandate given how much today's single reading
+moved the pool by itself. cf_exhaustion rho -0.256 today - notably
+larger magnitude than every prior reading (typically -0.04 to -0.09)
+- one session, watch whether it holds before reading anything into
+it. Not recommending a change - Tier 1 under CLAUDE.md, the user's
+call to make, and worth seeing whether today's outlier-sized reading
+repeats or was a one-off (today's peak signal itself was also an
+outlier at 2.517%, so this may be more about one unusually strong
+mover than a shift in the underlying relationship).
+
+Both lowest MFE buckets combined for 2 winners across 23 positions
+(-$221); top bucket a clean 15/15 (+$318). No crashes, no
+negative-qty positions.
+
+No code changes this pass.
