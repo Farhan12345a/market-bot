@@ -3788,3 +3788,23 @@ Both lowest MFE buckets combined for 2 winners across 23 positions
 negative-qty positions.
 
 No code changes this pass.
+
+## 70. 2026-12-09 (trading day) — losing day with good selection underneath
+
+Real day (`trade_context.csv`): **45 positions, 18 wins / 27 losses,
+-$126.47**. `trade_history.csv` (and the chart) showed 40
+positions/-$157.83. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge +0.473pp on a flat +0.024% SPY day - genuinely good selection
+despite the losing dollar result, another "good selection, bad
+dollar day" split, same shape as 12/07. 4 regime changes (BEARISH&rarr;
+NEUTRAL&rarr;CHOPPY&rarr;BULLISH&rarr;BEARISH), moderate whipsaw.
+Both lowest MFE buckets combined for 2 winners across 26 positions
+(-$271) - same persistent shape; the two upper buckets were solidly
+positive (+$114 combined). Signal ceiling inert (0 over, peak
+1.246%) - no new evidence either way for item 69's tally. No
+crashes, no negative-qty positions. -$126.47 is 10% of today's loss
+ceiling ($1,304.72) - well under the soft-warning line.
+
+No code changes this pass.
