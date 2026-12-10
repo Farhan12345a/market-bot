@@ -3808,3 +3808,29 @@ crashes, no negative-qty positions. -$126.47 is 10% of today's loss
 ceiling ($1,304.72) - well under the soft-warning line.
 
 No code changes this pass.
+
+## 71. 2026-12-10 (trading day) — third losing day in a row, edge still positive but declining
+
+Real day (`trade_context.csv`): **40 positions, 13 wins / 27 losses,
+-$110.91**. `trade_history.csv` (and the chart) showed 31
+positions/-$172.24. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge +0.162pp on a flat +0.051% SPY day - positive for the third
+straight trading day (12/07 +1.429pp, 12/09 +0.473pp, now +0.162pp)
+even as the dollar result has been negative all three days. Worth
+watching as a trend in the edge NUMBER itself (declining each day,
+not just "still positive") but not yet concerning - nothing in the
+mechanics changed across these three days, and the direction (good
+selection, bad execution/payoff) is consistent with the single-day
+splits seen regularly throughout this series, not a new pattern.
+5 regime changes (BULLISH&rarr;BEARISH&rarr;CHOPPY&rarr;BULLISH&rarr;
+NEUTRAL&rarr;BEARISH) - the last one a genuinely sharp move (SPY
+-0.950%/QQQ -1.142% vs VWAP at 10:25 ET), not noise-level whipsaw.
+Both lowest MFE buckets combined for 0 winners across 21 positions
+(-$281) - same persistent shape. Signal ceiling inert (0 over, peak
+1.241%) - no new evidence for item 69's tally. No crashes, no
+negative-qty positions. -$110.91 is 9% of today's loss ceiling
+($1,301.95) - well under the soft-warning line.
+
+No code changes this pass.
