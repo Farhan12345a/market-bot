@@ -3834,3 +3834,38 @@ negative-qty positions. -$110.91 is 9% of today's loss ceiling
 ($1,301.95) - well under the soft-warning line.
 
 No code changes this pass.
+
+## 72. 2026-12-11 (trading day) — 4th losing day in 5, edge streak breaks, net since Dec 1 now -$1,427
+
+Real day (`trade_context.csv`): **35 positions, 11 wins / 24 losses,
+-$159.90**. `trade_history.csv` (and the chart) showed 34
+positions/-$98.37. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge -0.087pp on a flat +0.048% SPY day - mildly negative, ending
+the 3-day positive-edge streak (items 68-71). 5 regime changes
+(BEARISH&rarr;BULLISH&rarr;CHOPPY&rarr;BULLISH&rarr;BEARISH&rarr;
+BULLISH), moderate whipsaw, nothing extreme. Both lowest MFE buckets
+combined for 1 winner across 23 positions (-$279) - same persistent
+shape. Signal ceiling inert (0 over, peak 1.244%). No crashes, no
+negative-qty positions.
+
+**Naming the stretch plainly, since one day at a time can hide it:**
+this is the 4th losing day in the last 5 sessions (12/7, 12/9, 12/10,
+12/11 all negative; only 12/8 positive). Real-dollar total since
+2026-12-01 across all 9 trading days: -$317.27, -$386.49, +$53.54,
+-$182.12, -$255.18, +$58.28, -$126.47, -$110.91, -$159.90 = **net
+-$1,427 over 9 sessions**, averaging about -$158/day. Account equity
+has drifted from ~$78,140 (11/25) to ~$76,356 (today), roughly a
+2.3% drawdown over just over two weeks. Edge was positive on 3 of
+these 4 losing days (12/7 +1.429pp, 12/9 +0.473pp, 12/10 +0.162pp;
+today's -0.087pp is the exception) - this reads as ordinary payoff
+variance on correctly-selected trades, not a selection failure, and
+no config has changed recently that would explain a shift. Not
+treating this as broken - no safety check has fired, no mechanism
+has misbehaved - but flagging the cumulative shape explicitly rather
+than letting it stay implicit across nine separate single-day
+entries, per the user's own earlier question about whether a
+pattern needs attention.
+
+No code changes this pass.
