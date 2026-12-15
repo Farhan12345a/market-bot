@@ -3869,3 +3869,61 @@ entries, per the user's own earlier question about whether a
 pattern needs attention.
 
 No code changes this pass.
+
+## Container reset #4 (2026-12-14) — scratchpad wiped, tooling rebuilt from scratch again
+
+Fourth time this has happened (prior ones: 2026-10-14, 2026-11-13, and
+implicitly whatever reset left this session starting fresh before that).
+`/home/user/market-bot` and the whole scratchpad (venv, `daily_viz/`) were
+gone at the start of this session. Recovery, same discipline as the
+2026-11-13 rebuild - verify against source before trusting on live data,
+not reconstruct from memory:
+
+- Re-cloned the repo from GitHub (source of truth).
+- `pip install -r requirements.txt` failed building `pandas<2.0` from
+  source on this container's Python 3.13 (`ModuleNotFoundError: No module
+  named 'pkg_resources'` - no prebuilt wheel exists for pandas this old on
+  3.13). Checked whether any of the tools this routine actually runs
+  (`ops/session-metrics.py`, `ops/analyze-journal.py`,
+  `ops/qqq-list-origin.py`, this routine's own ad-hoc CSV reads) import
+  pandas or numpy at all - **none of them do**, stdlib `csv`/`argparse`/
+  `collections`/`math` only. Skipped the venv entirely this time and used
+  the container's system `python3` directly - simpler than fighting a
+  pandas build for a dependency nothing here needs.
+- Rebuilt `daily_viz/build_data.py` from scratch, re-confirming
+  `make_trade_id` and the `gain_pct` formula directly against
+  `src/analytics/trade_recorder.py` and `src/main.py:3757` (unchanged
+  from the last rebuild) rather than trusting memory of the previous
+  version.
+- Recovered `daily_viz/index.html` verbatim via `Artifact action: "read"`
+  (unchanged from day to day, as always).
+- Verified the rebuilt script BEFORE trusting it on 2026-12-14's data:
+  cross-checked its output against `trade_context.csv`'s independently
+  computed total (both scripts agree, consistent with every day since
+  the trade_history.csv gap was found - the rebuild didn't introduce a
+  new discrepancy, it reproduced the already-known one).
+
+No logic changes versus the version lost in the reset - this is a
+recovery, not a rewrite.
+
+## 73. 2026-12-14 (trading day) — fifth losing day in six, net since Dec 1 now roughly -$1,554
+
+Real day (`trade_context.csv`): **22 positions, 3 wins / 19 losses,
+-$127.80**. `trade_history.csv` (and the chart) showed 18
+positions/-$82.30. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge -0.234pp on a flat +0.027% SPY day - mildly negative. 3 regime
+changes (BEARISH&rarr;CHOPPY&rarr;BULLISH&rarr;BEARISH), calm. Both
+lowest MFE buckets combined for 0 winners across 15 positions
+(-$141) - same persistent shape. Signal ceiling inert (0 over, peak
+1.246%). No crashes, no negative-qty positions.
+
+This is the 5th losing day in the last 6 sessions (only 12/8 was
+positive) - updating item 72's running total: net since 2026-12-01
+is now roughly **-$1,554 over 10 trading days**. Already flagged as
+a drawdown-to-watch on 12/11 (item 72); this is an ordinary
+continuation of that same trend, not a new finding, so not
+re-notifying - the number is just kept current here.
+
+No code changes this pass.
