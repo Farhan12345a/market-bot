@@ -3951,3 +3951,37 @@ sessions (only 12/8 positive); net since 2026-12-01 now roughly
 drawdown (item 72) - not re-notifying.
 
 No code changes this pass.
+
+## 75. 2026-12-16 (trading day) — thin day, sharply negative edge, ceiling leans "working" again
+
+Real day (`trade_context.csv`): **16 positions, 3 wins / 13 losses,
+-$55.32**. `trade_history.csv` (and the chart) showed 14
+positions/-$39.42. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge **-1.680pp** on a flat +0.065% SPY day - the sharpest negative
+selection reading in weeks, but on the thinnest day this series has
+seen (1041 signals / 9 symbols) where a few bad picks move the
+number a lot - reading this as one noisy thin day, not a new trend,
+consistent with CLAUDE.md's own "a factor that flips sign between
+sessions has told you nothing" caution applied to the edge number
+itself. 6 regime changes spread across the whole session (not
+clustered at the open like 12/15) - genuine whipsaw today.
+
+Signal ceiling bound (12 over, peak 1.623%) and FELL harder than the
+rest of the population: -0.40%/-0.49% at 15/30min vs -0.06%/-0.12%
+for the rest - another "ceiling is working" reading. 12th non-zero
+session since 2026-08-27. Pooled tally updates to **7 lean "costing
+winners" vs 5 lean "working"** (from 7-4 at item 69) - still mixed,
+no change recommended. cf_exhaustion rho -0.059 today - still small.
+
+Both lowest MFE buckets combined for 2 winners across 13 positions
+(-$72) - same persistent shape. No crashes, no negative-qty
+positions.
+
+Updating item 72-74's running total: 7th losing day in the last 8
+sessions (only 12/8 positive); net since 2026-12-01 now roughly
+**-$1,692 over 12 trading days**. Continuation of the already-flagged
+drawdown (item 72) - not re-notifying.
+
+No code changes this pass.
