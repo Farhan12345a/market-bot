@@ -3927,3 +3927,27 @@ continuation of that same trend, not a new finding, so not
 re-notifying - the number is just kept current here.
 
 No code changes this pass.
+
+## 74. 2026-12-15 (trading day) — quiet, choppy-at-the-open day, edge back positive
+
+Real day (`trade_context.csv`): **30 positions, 10 wins / 19 losses
+/ 1 breakeven, -$82.33**. `trade_history.csv` (and the chart) showed
+23 positions/-$63.69. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge +0.151pp on a flat +0.033% SPY day - mildly positive, back in
+line with most of the recent stretch. 7 regime changes, but all
+packed into the first 5 minutes (09:34-09:39 ET) before settling
+calm for the rest of the session - an open-bell whipsaw, not an
+all-day chop problem. Breadth was notably thin (1792 signals / 11
+symbols vs the usual 2500-5000 / 14-27) - a quiet market day, not a
+data issue. Both lowest MFE buckets combined for 0 winners across 15
+positions (-$144) - same persistent shape. Signal ceiling inert (0
+over, peak 1.244%). No crashes, no negative-qty positions.
+
+Updating item 72/73's running total: 6th losing day in the last 7
+sessions (only 12/8 positive); net since 2026-12-01 now roughly
+**-$1,636 over 11 trading days**. Continuation of the already-flagged
+drawdown (item 72) - not re-notifying.
+
+No code changes this pass.
