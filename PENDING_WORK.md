@@ -3985,3 +3985,26 @@ sessions (only 12/8 positive); net since 2026-12-01 now roughly
 drawdown (item 72) - not re-notifying.
 
 No code changes this pass.
+
+## 76. 2026-12-17 (trading day) — essentially a scratch day, drawdown stalls
+
+Real day (`trade_context.csv`): **53 positions, 29 wins / 24
+losses, -$7.66** - as close to dead flat as this series gets, 55%
+win rate. `trade_history.csv` (and the chart) showed 36
+positions/-$65.01. Still not fixed; standing on #63, not
+re-notifying.
+
+Edge -0.103pp on a flat +0.037% SPY day - essentially neutral,
+matching the wash dollar result. 5 regime changes, all inside the
+first 14 minutes, calm afterward. Both lowest MFE buckets combined
+for 2 winners across 19 positions (-$212); the two upper buckets
+were solidly positive (+$147 combined) - closer to balanced than the
+usual lopsided shape. Signal ceiling inert (0 over, peak 1.242%). No
+crashes, no negative-qty positions.
+
+Updating item 72-75's running total: net since 2026-12-01 now
+roughly **-$1,699 over 13 trading days** - the drawdown flagged on
+12/11 essentially stalled today (-$7.66 barely moves it) rather than
+deepened. Not re-notifying.
+
+No code changes this pass.
