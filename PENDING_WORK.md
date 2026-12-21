@@ -4008,3 +4008,27 @@ roughly **-$1,699 over 13 trading days** - the drawdown flagged on
 deepened. Not re-notifying.
 
 No code changes this pass.
+
+## 77. 2026-12-18 (trading day) — a genuinely good day, drawdown eases
+
+Real day (`trade_context.csv`): **71 positions, 40 wins / 31
+losses, +$97.03** - the best day in this recent stretch, 56% win
+rate. `trade_history.csv` (and the chart) showed 52
+positions/+$48.82.
+
+Edge +0.198pp on a flat +0.040% SPY day - genuinely good selection
+behind the good result. Only 3 regime changes, all in the first 2
+minutes, calm the rest of the session. The upper two MFE buckets
+combined for 27/27 winners (+$279); both lowest combined for 2
+winners across 25 positions (-$231) - same persistent shape, but the
+top of the funnel carried plenty today. Signal ceiling inert (0
+over, peak 1.246%). No crashes, no negative-qty positions.
+
+Updating item 72-76's running total: net since 2026-12-01 eases to
+roughly **-$1,602 over 14 trading days** - the first real pullback
+in the drawdown flagged on 12/11. Not treating this as "resolved" -
+one good day after a stretch of losing ones is not evidence the
+drawdown is over - but worth noting plainly since the direction
+finally reversed rather than just stalling.
+
+No code changes this pass.
