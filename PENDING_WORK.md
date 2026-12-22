@@ -4032,3 +4032,31 @@ drawdown is over - but worth noting plainly since the direction
 finally reversed rather than just stalling.
 
 No code changes this pass.
+
+## 78. 2026-12-21 (trading day) — thin, all-short, mildly positive day
+
+Real day (`trade_context.csv`): **17 positions, 7 wins / 9 losses /
+1 breakeven, +$11.03**. `trade_history.csv` (and the chart) showed
+16 positions/+$50.21.
+
+Every trade today was a short (confirmed: `side` column in
+trade_history.csv is 23/23 "short"). `ops/session-metrics.py`'s edge
+table came back blank ("-") for both "all signals" and "taken" -
+that calculation only reads the long-side `signal_journal.csv`, so
+with zero longs taken there was nothing to join against. This is a
+known gap in that tool for an all-short day, not a bug worth fixing
+mid-routine - not re-derived by hand against `short_signal_journal.csv`
+this pass, flagged for whoever next extends that script if all-short
+days keep happening (worth adding the same edge join against the
+short journal there, analogous to how qqq-list-origin.py already
+treats long/short as separate populations). 4 regime changes, mostly
+bearish all day (BEARISH&rarr;CHOPPY&rarr;BEARISH&rarr;NEUTRAL&rarr;
+BEARISH) - exactly the condition that routes to shorts and away from
+longs, consistent with seeing an all-short day. Signal ceiling inert
+(0 over, peak 1.240%). No crashes, no negative-qty positions.
+
+Updating item 72-77's running total: net since 2026-12-01 eases
+again to roughly **-$1,591 over 15 trading days** - second day
+running easing the drawdown flagged on 12/11.
+
+No code changes this pass.
