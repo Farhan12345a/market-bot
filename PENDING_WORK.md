@@ -4060,3 +4060,45 @@ again to roughly **-$1,591 over 15 trading days** - second day
 running easing the drawdown flagged on 12/11.
 
 No code changes this pass.
+
+## 79. 2026-12-22 (trading day) — genuinely bad day, mechanics all checked out
+
+Real day (`trade_context.csv`): **62 positions, 18 wins / 44
+losses, -$277.17**, 29% win rate - a genuinely bad dollar day.
+`trade_history.csv` (and the chart) showed 45 positions/-$300.57.
+
+Edge +0.102pp on a flat +0.036% SPY day - mildly positive, so this
+was a payoff problem, not a picking problem. 4 regime changes,
+calm-ish (BEARISH&rarr;CHOPPY&rarr;BULLISH&rarr;BEARISH&rarr;
+BULLISH).
+
+A cluster of RECONCILE mismatches fired today - HUT, MRVL, PINS,
+ASTS, IONQ, TSLA and RKLB all appeared in at least one reconcile
+check, more than the usual 0-1 per day. Traced each one through
+service-log.txt rather than assuming they're fine:
+- MRVL, RKLB: ordinary failed-to-fill entries, correctly caught and
+  dropped by the existing persistent-phantom auto-drop (>=2
+  consecutive checks), then a phantom cooldown before retrying -
+  working exactly as designed.
+- HUT: a genuine orphan (broker held it, bot wasn't tracking it),
+  correctly force-closed via ORPHAN_RECONCILE.
+- PINS: grew from 49 to 70 to 98 shares via a legitimate slow
+  multi-tranche fill, correctly reconciled by the qty-correction
+  mechanism (fixed 2026-09-29/09-30), then correctly exited for the
+  full 98 shares via TRAILING_STOP - the "untracked" reconcile line
+  for it landed in the SAME second as that exit submission, a
+  timing artifact, not a stuck position.
+- ASTS, IONQ, TSLA: all three had exits submitted in the same second
+  the reconcile check ran (14:53:08-09) - caught mid-flight between
+  "exit submitted" and "broker confirms flat," the same one-poll
+  race documented before. Gone on the next check, no repeat.
+
+No new bug found - a day with more reconcile noise than usual, but
+every instance resolves to an already-fixed mechanism doing its job.
+Signal ceiling inert (0 over, peak 1.248%). No negative-qty
+positions, no crashes.
+
+Updating item 72-78's running total: net since 2026-12-01 now
+roughly **-$1,868 over 16 trading days**.
+
+No code changes this pass.
