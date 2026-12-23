@@ -4102,3 +4102,26 @@ Updating item 72-78's running total: net since 2026-12-01 now
 roughly **-$1,868 over 16 trading days**.
 
 No code changes this pass.
+
+## 80. 2026-12-23 (trading day) — another bad dollar day, selection still positive
+
+Real day (`trade_context.csv`): **56 positions, 17 wins / 39
+losses, -$176.96**, 30% win rate. `trade_history.csv` (and the
+chart) showed 45 positions/-$219.82.
+
+Edge +0.326pp on a flat +0.052% SPY day - good selection again; the
+payoff (0.83x) is what cost the day, not the picking. 6 regime
+changes, mostly minor flips in the first 5 minutes plus one dip near
+11:15 ET, nothing extreme. Both lowest MFE buckets combined for 2
+winners across 36 positions (-$298) - same persistent shape; the
+upper two a clean 9/9 (+$77). Signal ceiling inert (0 over, peak
+1.234%). No crashes, no negative-qty positions, no RECONCILE
+mismatches today (quiet after yesterday's cluster).
+
+Updating item 72-79's running total: net since 2026-12-01 now
+roughly **-$2,045 over 17 trading days**. Edge has stayed positive
+on most of the days in this stretch - the shape remains "selection
+reading correctly, payoffs not cooperating," not a sign the
+selection logic itself has degraded.
+
+No code changes this pass.
