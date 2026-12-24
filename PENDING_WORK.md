@@ -4125,3 +4125,95 @@ reading correctly, payoffs not cooperating," not a sign the
 selection logic itself has degraded.
 
 No code changes this pass.
+
+## 81. 2026-12-24 (Christmas Eve, trading day) — NEW FINDING: a stuck exit got double/multi-counted, inflating today's apparent loss by ~$221, including in the bot's own live loss tracker
+
+**Severity: significant, new, isolated to today (checked every day back
+to 11/30 - no prior occurrence). Affects both this routine's reporting
+AND the live bot's own daily-loss-limit accounting.**
+
+A second NVDA long (entered 17:58:26 UTC / 12:58pm ET) triggered a
+RESISTANCE exit at 18:30:27 UTC (1:30pm ET) that never filled. The
+normal "forced market exit" fallback fired, also never filled. The
+periodic reconcile correctly detected the stuck, unprotected position
+and correctly kept retrying it via `ORPHAN_RECONCILE` every ~5
+minutes - **11 total exit attempts** over 104 minutes
+(18:30:27-20:12:39 UTC) before one finally succeeded (confirmed: no
+more RECONCILE mismatch after 20:12:39). Quotes kept moving the whole
+time (NVDA drifted 141.86 -> 140.40) while every single order -
+market and marketable-limit alike - sat unfilled. This is consistent
+with today being a probable NYSE/Nasdaq Christmas Eve half-day (1pm
+ET close) that the bot shows no sign of being aware of: it kept
+polling, kept retrying, past the point the exchange was actually
+open. (Not independently verified against an external market
+calendar this pass - inferred from the trading behavior itself,
+which is strong circumstantial evidence, not confirmed fact.)
+
+**The actual bug this exposed:** every one of those 11 attempts wrote
+its own `trade_context.csv` row, each carrying a fresh, DIFFERENT,
+unconfirmed P&L estimate (the executor's own comment on this exact
+code path already warns "forced exit submitted but no fill price was
+available yet... trade_history.csv's row for this exit still shows
+the original decision price" - that warning is correct about
+`trade_history.csv` but `trade_context.csv`'s `record_context` call
+apparently fires on every attempt regardless, not just once on
+confirmed fill). Summing `trade_context.csv` naively by
+(symbol, entry_time) - exactly what this routine has done every
+single day to get the "real" total, since `trade_history.csv` has its
+own separate, already-known gap - counted this ONE position's
+estimated loss **11 times** instead of once:
+
+    naive sum of all 11 rows: -$253.70
+    true single exit (the last row, after reconcile stopped firing): -$32.62
+    overcounted by: -$221.08
+
+**Corrected totals for today:** real day was **45 positions, 15 wins
+/ 30 losses, -$53.12** (not -$274.20, the naive trade_context.csv
+sum). Every other position this routine checked summed to -$20.50;
+NVDA's one true loss was -$32.62.
+
+**Checked every prior day back to 2026-11-30** (the start of the
+trade_history.csv-gap tracking) for the same signature - 2+ rows
+sharing a (symbol, entry_time) key where `ORPHAN_RECONCILE` appears
+more than once. **Today is the only occurrence in that entire
+window.** No correction needed to any of items 63-80's reported
+numbers.
+
+**More seriously than the reporting bug:** the bot's OWN live
+"Daily loss limit" log line showed the identical inflation in real
+time - its `realized` figure dropped by a fresh amount matching each
+new phantom exit (e.g. -$212.24 -> -$241.58 between two consecutive
+checks, a $29.34 drop matching exactly the 20:02:28 attempt's
+computed loss). This means the mechanism that is supposed to halt
+trading on a bad day was reading an exaggerated realized-loss number
+for roughly 100 minutes. It did not trip today's $1,280.65 ceiling
+(the inflated total only reached about -$274, well short), but the
+margin was real, not theoretical - on a worse day, or a day already
+closer to the ceiling, this could matter.
+
+**Not fixed this pass.** This touches `src/executor/executor.py`'s
+exit-submission/P&L-recording path and its order-retry logic for a
+position the broker won't let close - live risk-management code, not
+scratchpad tooling. Flagging for the user's own call rather than
+changing it unprompted, same discipline as every other live-code
+finding in this log. Two separable issues worth the user's attention,
+not necessarily one fix:
+  1. `record_context` (and whatever else writes a P&L estimate per
+     exit attempt) should only record once a fill is actually
+     confirmed, not on every retry of an unconfirmed attempt.
+  2. The retry loop itself has no apparent circuit-breaker for
+     "this market looks closed" (all orders failing to fill for an
+     extended stretch while quotes still move) - it just keeps
+     retrying every reconcile cycle indefinitely. Worth considering
+     whether the bot should know about early-close trading days at
+     all, separate from the recording bug.
+
+No crashes, no negative-qty positions, no other stuck positions today
+(ASTS had one wash-trade order rejection earlier in the day,
+unrelated, resolved normally on the next poll). Edge +0.234pp on a
+flat +0.022% SPY day - the thinnest-breadth session in this whole
+series (754 signals/24 symbols), consistent with a holiday half-day.
+Signal ceiling inert (0 over, peak 1.002% - also the lowest peak seen
+this series).
+
+No code changes this pass.
