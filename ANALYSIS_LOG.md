@@ -98,7 +98,7 @@ the end marker, where they survive regeneration.
 | 2026-12-21 | +40.18 | 17 | 41% | +21.99 | -12.64 | 1.74x | 36% |
 | 2026-12-22 | -239.20 | 62 | 29% | +7.96 | -8.69 | 0.92x | 52% |
 | 2026-12-23 | -150.76 | 58 | 33% | +8.89 | -8.19 | 1.08x | 48% |
-| 2026-12-24 | +14.01 | 32 | 44% | +6.42 | -4.21 | 1.52x | 40% |
+| 2026-12-24 | -387.07 | 46 | 35% | +7.41 | -16.86 | 0.44x | 69% |
 
 Positions, not exit rows: a tiered winner scaling out in three tranches is ONE position. Counting rows would inflate both the trade count and the win rate.
 
@@ -286,7 +286,7 @@ Positions, not exit rows: a tiered winner scaling out in three tranches is ONE p
 | 2026-12-21 | - | +40 (7/17) |
 | 2026-12-22 | - | -239 (18/62) |
 | 2026-12-23 | - | -151 (19/58) |
-| 2026-12-24 | - | +14 (14/32) |
+| 2026-12-24 | - | -387 (16/46) |
 
 P&L (winners/positions). Times are the VPS clock; entries are split on when they were opened, not on which rule opened them, so this reads correctly for sessions before the opening-move experiment existed.
 
@@ -381,7 +381,7 @@ P&L (winners/positions). Times are the VPS clock; entries are split on when they
 | 2026-12-21 | - | - | - | +40 (7/17) |
 | 2026-12-22 | - | - | - | -239 (18/62) |
 | 2026-12-23 | - | - | - | -151 (19/58) |
-| 2026-12-24 | - | - | - | +14 (14/32) |
+| 2026-12-24 | - | - | - | -387 (16/46) |
 
 P&L (winners/positions) by the stage that put the symbol on the watchlist. `screener` is the daily screen; `earnings` and `qqq` are the pre-open lists.
 
@@ -476,7 +476,7 @@ P&L (winners/positions) by the stage that put the symbol on the watchlist. `scre
 | 2026-12-21 | - | +15 (3/7) | - | - | +19 (1/1) | -17 (0/2) | +29 (1/2) | - | - | - | -5 (2/5) | - | - |
 | 2026-12-22 | -37 (1/6) | +13 (5/10) | - | - | -162 (4/15) | -3 (2/8) | +36 (6/11) | - | - | - | -49 (0/8) | - | -36 (0/4) |
 | 2026-12-23 | -30 (2/5) | -56 (1/9) | - | - | +25 (6/11) | -54 (0/4) | +2 (3/9) | - | - | - | -23 (2/8) | - | -15 (5/12) |
-| 2026-12-24 | -9 (1/3) | -12 (2/6) | - | - | +26 (3/3) | -2 (2/7) | +13 (3/4) | - | - | -3 (0/1) | +11 (2/3) | - | -11 (1/5) |
+| 2026-12-24 | -12 (1/4) | -25 (2/8) | - | - | -354 (3/6) | -5 (2/8) | +9 (4/8) | - | - | -3 (0/1) | +16 (3/5) | - | -14 (1/6) |
 
 A day carried by one complex is a sector call that happened to be right, not stock selection. Read the concentration, not the totals.
 
@@ -665,7 +665,7 @@ Ceiling in force: **1.25%** (`rapid_increase_max_pct`)
 | 2026-12-21 | -37 (0/4) | -73 (2/6) | +53 (2/4) | +96 (3/3) |
 | 2026-12-22 | -147 (0/14) | -225 (8/37) | +20 (3/4) | +111 (6/6) |
 | 2026-12-23 | -136 (0/16) | -177 (4/27) | +43 (7/7) | +113 (7/7) |
-| 2026-12-24 | -42 (0/6) | -30 (3/15) | +58 (8/8) | +27 (3/3) |
+| 2026-12-24 | -62 (0/11) | -439 (3/22) | +50 (7/7) | +63 (5/5) |
 
 Each cell is P&L (winners/positions) for positions whose PEAK landed in that band.
 
@@ -760,7 +760,7 @@ Each cell is P&L (winners/positions) for positions whose PEAK landed in that ban
 | 2026-12-21 | 4 | - | - | - | - | - | - | - | - | - | - | - | - | 3 | - | - | - | - | - | - | - | - | - | 3 | - | 2 | 2 | 1 | 1 | - | 8 |
 | 2026-12-22 | 19 | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | - | 1 | 7 | - | - | 2 | - | 1 | 6 | 3 | 3 | - | 30 |
 | 2026-12-23 | 5 | 1 | - | - | - | - | - | - | - | - | - | - | - | 4 | - | 2 | 1 | 3 | - | - | 2 | - | - | 14 | - | 10 | 7 | - | - | - | 35 |
-| 2026-12-24 | 8 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | - | - | - | - | 1 | - | - | 10 | - | 7 | 3 | - | - | - | 18 |
+| 2026-12-24 | 8 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1 | 2 | - | - | 14 | 2 | - | - | 11 | - | 7 | 5 | - | - | - | 30 |
 
 Exit-reason counts are per TRANCHE, not per position - a tiered winner contributes to several.
 
@@ -855,7 +855,7 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | 2026-12-21 | ASTS CRWD GOOGL HUT IONQ NVDA RKLB ZS | RKLB +35 | ASTS -40 |
 | 2026-12-22 | AMAT ASTS AVGO CHWY COIN CRWD CSCO DDOG FTNT HOOD HUT INTC IONQ LRCX MRVL NET NVDA OKTA PINS PLTR RBLX RKLB TSLA U ZS | RBLX +58 | MRVL -59 |
 | 2026-12-23 | ASTS AVGO CHWY COIN CRWD CSCO CVNA DASH DDOG FTNT GME HOOD INTC IONQ MCHP NET NVDA OKTA PINS PLTR RBLX RKLB TSLA U ZS | AVGO +35 | COIN -39 |
-| 2026-12-24 | ASTS CHWY CMG COIN CRWD CSCO CVNA FTNT HOOD HUT MCHP NET NVDA OKTA PINS RKLB U UBER ZS | NVDA +23 | OKTA -16 |
+| 2026-12-24 | ASTS CHWY CMG COIN CRWD CSCO CVNA FTNT HOOD HUT MCHP NET NVDA OKTA PINS PLTR RBLX RKLB U UBER ZS | ZS +20 | NVDA -349 |
 
 ### Across all sessions
 
@@ -863,7 +863,6 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 |---|---|---|---|
 | DASH | 13 | 24 | +468.50 |
 | MTCH | 7 | 10 | +361.29 |
-| NVDA | 34 | 74 | +334.31 |
 | MSTR | 10 | 25 | +239.45 |
 | NKTR | 1 | 3 | +239.20 |
 | AFRM | 15 | 32 | +226.22 |
@@ -872,25 +871,25 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | MRNA | 18 | 36 | +182.93 |
 | AVGO | 31 | 80 | +175.83 |
 | UPST | 4 | 8 | +159.05 |
-| PINS | 14 | 37 | +146.98 |
+| PINS | 14 | 38 | +143.80 |
 | UBER | 10 | 18 | +143.67 |
 | RF | 1 | 3 | +143.32 |
 | CFG | 1 | 1 | +139.29 |
-| U | 25 | 62 | +137.11 |
+| U | 25 | 63 | +134.41 |
 | HMY | 1 | 2 | +116.56 |
 | CMBT | 1 | 1 | +109.19 |
+| RBLX | 34 | 77 | +102.01 |
 | KDP | 1 | 4 | +101.29 |
-| RBLX | 33 | 75 | +99.95 |
 | CMCSA | 1 | 4 | +99.54 |
 | DIS | 1 | 4 | +94.73 |
-| MCHP | 11 | 35 | +93.65 |
 | BABA | 1 | 4 | +91.44 |
 | NFLX | 9 | 14 | +86.98 |
+| MCHP | 11 | 37 | +84.64 |
 | MARA | 6 | 9 | +82.36 |
 | CTSH | 3 | 4 | +81.23 |
 | TSLA | 27 | 69 | +79.09 |
+| CSCO | 14 | 33 | +76.71 |
 | SMTC | 6 | 13 | +75.32 |
-| CSCO | 14 | 33 | +68.73 |
 | JPM | 1 | 4 | +68.57 |
 | INTU | 3 | 8 | +68.34 |
 | COHR | 10 | 23 | +67.90 |
@@ -901,8 +900,8 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | TEAM | 4 | 11 | +62.83 |
 | APP | 1 | 2 | +62.59 |
 | Z | 1 | 4 | +59.33 |
-| CHWY | 25 | 55 | +57.23 |
 | KOD | 4 | 10 | +56.91 |
+| CHWY | 25 | 56 | +54.71 |
 | CART | 6 | 14 | +54.26 |
 | RMBS | 1 | 2 | +53.52 |
 | HD | 1 | 4 | +53.40 |
@@ -913,7 +912,6 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | TLRY | 1 | 1 | +44.84 |
 | IREN | 7 | 15 | +44.13 |
 | M | 1 | 1 | +41.30 |
-| PLTR | 31 | 78 | +41.18 |
 | RGEN | 1 | 4 | +40.97 |
 | ARM | 1 | 2 | +40.58 |
 | FSLY | 3 | 5 | +39.55 |
@@ -926,6 +924,7 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | LYFT | 3 | 3 | +30.69 |
 | GOOGL | 13 | 31 | +30.26 |
 | FPS | 2 | 5 | +28.26 |
+| PLTR | 32 | 80 | +28.18 |
 | GEN | 2 | 5 | +28.03 |
 | PLD | 1 | 4 | +26.02 |
 | FHB | 1 | 1 | +25.59 |
@@ -1080,6 +1079,7 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | XP | 3 | 9 | -35.38 |
 | XPEV | 1 | 1 | -35.45 |
 | FROG | 3 | 6 | -36.64 |
+| NVDA | 34 | 75 | -37.00 |
 | GKOS | 2 | 3 | -37.65 |
 | OPEN | 1 | 1 | -38.10 |
 | BRKR | 3 | 6 | -38.89 |
@@ -1168,10 +1168,10 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | TXG | 6 | 13 | -209.36 |
 | CDW | 3 | 4 | -213.56 |
 | DDOG | 29 | 71 | -236.48 |
-| COIN | 32 | 73 | -245.56 |
-| FTNT | 21 | 47 | -252.69 |
+| COIN | 32 | 74 | -248.44 |
 | RIOT | 10 | 16 | -258.85 |
 | CRM | 8 | 14 | -260.65 |
+| FTNT | 21 | 48 | -263.35 |
 | MRVL | 49 | 120 | -287.62 |
 | LQDA | 6 | 17 | -290.48 |
 | MXL | 10 | 25 | -293.92 |
@@ -1180,13 +1180,13 @@ Exit-reason counts are per TRANCHE, not per position - a tiered winner contribut
 | ASTS | 32 | 81 | -329.34 |
 | NET | 26 | 60 | -363.27 |
 | CVNA | 24 | 55 | -376.86 |
+| ZS | 32 | 74 | -391.27 |
 | INTC | 46 | 107 | -399.97 |
-| ZS | 32 | 73 | -402.61 |
 | CIFR | 5 | 8 | -429.43 |
 | OKTA | 31 | 77 | -465.72 |
 | RKLB | 36 | 90 | -517.91 |
 | FCEL | 2 | 2 | -540.77 |
-| CRWD | 33 | 75 | -660.88 |
+| CRWD | 33 | 76 | -668.08 |
 
 A symbol's cumulative P&L over a handful of positions is NOT evidence it is good or bad - at 1-2 trades per symbol per week this is mostly noise. It is here to show CONCENTRATION: which names the screener keeps returning to.
 
@@ -1328,10 +1328,11 @@ Signals re-fire on the same symbol every poll, so the row count badly overstates
 - **2026-12-23**: 1714 signals across 25 symbols (most repeated: ASTSx221, IONQx211, RKLBx150)
 - **2026-12-24**: 754 signals across 24 symbols (most repeated: HUTx141, ASTSx97, HOODx75)
 
-> `trade_history.csv` row widths: {28: 5291, 15: 25, 17: 33, 18: 66} - the file spans a schema change.
+> `trade_history.csv` row widths: {28: 5323, 15: 25, 17: 33, 18: 66} - the file spans a schema change.
 > `signal_journal.csv` row widths: {38: 251199, 22: 75} - the file spans a schema change.
 
 <!-- END GENERATED -->
+
 
 
 
