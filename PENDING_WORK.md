@@ -4217,3 +4217,38 @@ Signal ceiling inert (0 over, peak 1.002% - also the lowest peak seen
 this series).
 
 No code changes this pass.
+
+## 2026-12-25 (Christmas) — market closed, skipped
+
+logs/daily/2026-12-25/ exists but every file is header-only (0 data
+rows, service-log.txt reads "No entries") - confirms the market did
+not open. No chart rebuild, no checks, no notification.
+
+## 82. 2026-12-28 (trading day) — thin day, no repeat of the stuck-exit bug
+
+Checked specifically for a repeat of item 81's duplicate-counting
+pattern (2+ `ORPHAN_RECONCILE` rows sharing one entry) - **none
+found today.** Real day (`trade_context.csv`): **14 positions, 5
+wins / 9 losses, -$128.12**, matching the chart's own
+`trade_history.csv` view (8 positions/-$127.07, a rare close match
+between the two sources) and the bot's own live loss-limit log
+exactly - no inflation today, numbers are trustworthy. No code fix
+has landed for item 81 yet (expected - it surfaced over the
+weekend); will keep checking daily until it's addressed.
+
+Edge +0.244pp on a flat +0.006% SPY day - positive selection on a
+thin session. Payoff was 0.03x (avg win +$0.75, avg loss -$25.87) -
+a lot of small wins nibbled away, a couple of real losers did the
+damage, not a win-rate problem. 5 regime changes, mostly settled by
+10am ET except a long CHOPPY stretch from 11:56 ET to 2:48pm ET that
+stood down new longs most of the afternoon. Signal ceiling inert (0
+over, peak 1.240%). No crashes, no negative-qty positions. Two
+brief RECONCILE blips (NVDA, ZS) both resolved on the very next
+check - ordinary one-poll timing noise, not the stuck pattern from
+12/24.
+
+Updating the running total with 12/24's CORRECTED figure (-$53.12,
+not the inflated -$274.20 naive sum): net since 2026-12-01 is now
+roughly **-$2,227 over 19 trading days**.
+
+No code changes this pass.
