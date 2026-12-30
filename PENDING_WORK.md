@@ -4252,3 +4252,49 @@ not the inflated -$274.20 naive sum): net since 2026-12-01 is now
 roughly **-$2,227 over 19 trading days**.
 
 No code changes this pass.
+
+## 83. 2026-12-29 (trading day) — NEW: a 2-minute market-data websocket outage at the open, self-healed with no apparent impact; checked for and did not find a repeat of item 81's bug
+
+Real day (`trade_context.csv`, duplication-checked): **29 positions,
+7 wins / 21 losses, -$71.49**, matching the bot's own live
+loss-limit log exactly (`P&L today: $-71.49 total` at 19:45, 19:55
+and 20:05 UTC) - confirms no repeat of 12/24's stuck-exit
+duplicate-counting pattern (item 81, still unfixed in code).
+Chart's own `trade_history.csv` view: 21 positions/-$58.46 (the
+usual long-only, morning-only gap, day 21 unfixed).
+
+**New finding**: `alpaca.data.live.websocket` threw `ValueError:
+connection limit exceeded` on its `_auth()` call 9 times in a row,
+09:39:22-09:41:14 ET, immediately after a `no close frame received
+or sent` disconnect at 09:39:21 ET. It then connected and
+resubscribed cleanly at 09:41:36 ET and ran normally the rest of
+the day. Checked every day's service-log back through 11/25 for
+this exact string - **today is the only occurrence**, so this is
+new, not a recurring pattern (yet). Checked whether it actually cost
+any trades: the signal journal kept writing fresh signals with live
+prices straight through the gap (OKTA/RBLX/etc, no stall), and the
+day's total trade count (29) was unremarkable - no evidence any
+entry was missed because of this. Read as a transient server-side
+slot-release delay after an abnormal close, not the 10/19-21
+subscription-tier outage (different error string, that one was
+`insufficient subscription` and lasted all day with zero trades;
+this one was `connection limit exceeded` and lasted ~2 minutes with
+normal volume after). Not investigated further in code and no
+notification sent - it self-healed with no measurable damage, but
+noting it here in case it recurs or lengthens.
+
+Edge **-0.166pp** on a flat +0.003% SPY day - a genuinely bad
+selection day today, not just a bad dollar day, breaking the recent
+run of positive-edge losing sessions. "Never above entry" (-$79,
+0/6) and "green under +0.5%" (-$106, 0/9) MFE buckets lost again
+with zero winners, same persistent pattern as every prior day.
+Signal ceiling inert (0 over, peak 1.243%). 6 regime changes,
+ordinary early-morning churn (bullish/bearish/choppy churn settling
+by 09:49 ET). No crashes beyond the websocket reconnect above, no
+negative-qty positions. One RECONCILE mismatch (MRVL short, broker
+holds -6 untracked) - a single one-off, not a cluster.
+
+Net since 2026-12-01 is now roughly **-$2,298 over 20 trading
+days**.
+
+No code changes this pass.
