@@ -4298,3 +4298,102 @@ Net since 2026-12-01 is now roughly **-$2,298 over 20 trading
 days**.
 
 No code changes this pass.
+
+## 84. 2026-12-30 (trading day) — MAJOR FINDING: the dynamic universe has been silently broken and falling back to the static 92-stock pool on EVERY trading day since 2026-10-19 (51/51 trading days), never caught until today
+
+**This is a Tier 5 mechanism (`use_dynamic_universe`) that has not
+actually been running as configured for over two months**, and no
+prior daily entry in this file ever caught it - this routine's usual
+checks (tracebacks, negative-qty, RECONCILE, regime changes) never
+specifically grepped for this line, and the failure produces a
+one-line `logger.error`/`logger.warning` pair, not a full Python
+traceback, so it never surfaced in the "crashes" check either. Found
+today only because I happened to read the raw pre-market screening
+section of the log line by line.
+
+**What's happening, every single day**: at the 09:05 ET pre-market
+screening run, `AlpacaBroker.get_all_assets()`
+(`src/broker/alpaca_broker.py:222`) calls the SDK's
+`trading_client.get_all_assets()`, which fetches and pydantic-parses
+~11,000 US equities in one request. At least one of those assets now
+carries `exchange: 'TXSE'` (Texas Stock Exchange, a real exchange
+that appears to have gone live and which the installed `alpaca-py`
+SDK's `Asset.exchange` enum does not recognize as a valid value) -
+today's log shows 28 such validation errors. Pydantic fails the
+ENTIRE list, not just the bad rows, so `get_all_assets()` logs
+`Could not fetch asset list: 28 validation errors...` and returns an
+empty list. `universe.py` sees "0 ordinary tradable equities (from 0
+tradable assets)", logs `universe: build failed - falling back to
+the static pool`, and `main.py` logs `Dynamic universe produced
+nothing usable - screening the static pool`. The bot then screens
+the static `stock_universe` (50 hardcoded symbols, parked since
+2026-08-28 for an unrelated reason - see that config comment) plus
+`candidates.txt` plus earnings/QQQ adds = 92 names total, instead of
+the intended 1000-symbol liquidity-screened dynamic pool
+(`universe_size: 1000`, `universe_min_dollar_volume: 3000000`).
+
+**Scope, checked across every exported day**: `grep -c "universe:
+build failed"` is exactly 1 on **every single trading day from
+2026-10-19 through today, 51 of 51** (the only 0-count days are
+11/26 and 12/25, both market-closed). First occurrence 2026-10-19 -
+coincidentally the same day as item 34's separate, unrelated
+`insufficient subscription` outage (that one was the Algo Trader
+Plus cancellation; this one is a vendor enum mismatch on a totally
+different endpoint - no evidence the two are connected beyond the
+date, and TXSE's real-world launch timing is outside anything this
+container can verify).
+
+**Why this hasn't obviously blown up**: the static 92-name pool
+overlaps heavily with what actually gets selected and traded every
+day anyway (IONQ, OKTA, HUT, ASTS, GME, MRVL, NET, U, INTC, RBLX,
+FTNT, etc. are all IN the static `stock_universe` list, and are
+exactly the symbols that have been recurring day after day
+throughout this entire window - in hindsight, that same-symbols-
+every-day pattern was itself a quiet hint nobody connected to a
+broken dynamic universe). So this has not obviously been producing
+wildly different trades than intended - but the whole point of
+`universe_size: 1000` + the liquidity/dollar-volume screen is to
+scan far more candidates than a fixed 50-92 name list, and for 2+
+months that scan has not been running at all, silently, on every
+single trading day. Per CLAUDE.md's own stated lesson about the
+phantom-position detector ("a function that detects a bad state and
+only logs it is not a safety net by itself... quiet costs are easier
+to ship past review than loud ones") - this is exactly that pattern
+again, just in a different subsystem.
+
+**Not fixed in code this pass** - touches `src/broker/alpaca_broker.py`
+and Tier 5 universe-building logic, both live-trading-code and
+entry-changing territory per CLAUDE.md, so left for the user's own
+call. The likely low-risk fix worth considering: upgrade the
+`alpaca-py` package on the VPS (`pip install -U alpaca-py` in the
+bot's venv) - newer SDK releases plausibly added `TXSE` to the
+exchange enum already, which would resolve this without touching any
+of this repo's own code. A more defensive fix inside
+`get_all_assets()` (catch the per-row validation error and skip only
+the bad assets, rather than letting one bad row fail the whole
+batch) would also work and is the same "bound the blast radius"
+principle config.yaml already applies to batched bar requests - not
+written today, just noted. Flagged to the user via push notification.
+
+**Today's ordinary numbers, for the record**: real day
+(`trade_context.csv`, duplication-checked) **18 positions, 2 wins /
+16 losses, -$131.58**, matching the live loss-limit log exactly - no
+repeat of item 81's stuck-exit bug. Chart's own view: 16
+positions/-$112.77 (usual AM-only gap). Edge +0.009pp on a flat
++0.011% SPY day - essentially a wash, neither a selection win nor
+loss. MFE buckets lost again with zero winners in both the
+never-above-entry (-$40, 0/4) and green-under-0.5% (-$92, 0/10)
+buckets - same persistent pattern as every prior day. Signal ceiling
+inert (0 over, peak 1.250% - right at the ceiling line itself but
+not over it). 5 regime changes, ordinary. No crashes, no
+negative-qty positions, no repeat of 12/29's websocket
+connection-limit issue. Two RECONCILE lines: ASTS untracked-held
+resolved itself on the very next poll (one-off timing noise), HUT
+phantom correctly auto-dropped after 2 consecutive checks (the
+existing fix working as designed) - neither is new or concerning.
+Short-side live trades: 7 taken, mean 15-min forward return +1.320%
+(100% hit) vs the 1,123-signal skipped control group's +0.013% (53.3%
+hit) - a good day for the short selection specifically. No qqq_list
+signals at all today (0 rows) - nothing to add to that running tally.
+
+Net since 2026-12-01 is now roughly **-$2,430 over 21 trading days**.
