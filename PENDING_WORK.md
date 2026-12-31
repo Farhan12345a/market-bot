@@ -4397,3 +4397,45 @@ hit) - a good day for the short selection specifically. No qqq_list
 signals at all today (0 rows) - nothing to add to that running tally.
 
 Net since 2026-12-01 is now roughly **-$2,430 over 21 trading days**.
+
+## 85. 2026-12-31 (New Year's Eve, trading day) — a genuinely good day, all-short: regime stayed bearish all session, no new longs fired at all
+
+Real day (`trade_context.csv`, duplication-checked): **26 positions,
+18 wins / 8 losses, +$288.56**, matching the live loss-limit log
+exactly. Chart's own `trade_history.csv` view: 15 positions/+$221.52
+(all 23 tranches short - every single trade today was a short, since
+the regime opened BEARISH at 09:33 ET and never confirmed a change
+all session - two CHOPPY readings never reached the 6-consecutive-
+reading confirmation bar, so new longs stayed at 0x the whole day).
+Multiple take-profit tiers hit (0.5/0.75/1/1.25/1.5%) - a clear
+reversal from the recent run of losing days.
+
+Confirmed no repeat of item 84's dynamic-universe/TXSE failure (still
+broken, unfixed, day 2 - expected, found only yesterday) and no
+repeat of item 81's duplicate-counting bug or 12/29's websocket
+blip. Today's RECONCILE lines (2x, both RKLB) both turned out to be
+the ordinary one-poll timing race right after a BREAKEVEN_STOP exit
+was submitted (broker hadn't echoed the closure yet before the next
+reconcile check ran) - traced through the full RKLB timeline in the
+log: both short entries were legitimately opened (after the usual
+fill-timeout/retry friction) and legitimately exited for small gains,
+nothing was ever actually orphaned or untracked for more than the one
+poll. No crashes, no negative-qty positions.
+
+All-short day means `session-metrics.py`'s edge figure reads blank
+again - the known long-side-only join gap from item 78, a second
+occurrence (first was 12/21), still not fixed. Underneath the good
+dollar result, the short-side evidence-gathering journal told a more
+cautious story: the 31 taken short signals averaged a WORSE 15-min
+forward return (-0.594%, 25.8% hit) than the 622-signal skipped
+control group (-0.470%, 32.0% hit) - selection quality looked soft
+even though realized P&L was strong, the mirror image of the
+familiar "good selection, bad dollar day" pattern usually seen on the
+long side. No qqq_list signals today (0 rows, bearish day) - nothing
+to add to that tally. No opening-burst activity (no new longs all
+day). Signal ceiling inert (0 over, peak 1.244%).
+
+Net since 2026-12-01 is now roughly **-$2,142 over 22 trading days**
+- the first clearly winning day in a while.
+
+No code changes this pass.
